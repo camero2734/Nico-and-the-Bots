@@ -255,7 +255,9 @@ async function generateMainMenuEmbed(member: GuildMember): Promise<InteractionEd
       [
         "Welcome to the official Discord song role shop! Feel free to peruse the shop to find your favorite song 🎶",
         "",
-        "Choose one of the categories below. A submenu will open that allows you to purchase roles within that category.",
+        "Choose one of the categories below. A submenu will open that allows you to purchase roles within that category."
+        "",
+        "🏷️HOLIDAY SALES OFFER: All Song Roles with **20% OFF!**",
       ].join("\n"),
     )
     .setFooter({

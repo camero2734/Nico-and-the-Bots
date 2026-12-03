@@ -293,6 +293,12 @@ export const roles = <const>{
       "Devil's Iris": "1511855648726585417",
       "Daisies Lie Dormant": "1512168736348438578"
     },
+    gemstones: {
+      "Anathemyst": "1568034577744658632",
+      "A Garnet, A Torch, A Death": "1575336870332604577",
+      "Pearlarize": "1507923916297994332",
+      "Paladin Spinel": "1507892329363673168",
+    },
   },
   songs: {
     selfTitled: {

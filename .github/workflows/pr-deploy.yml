@@ -1,0 +1,104 @@
+name: 'Test and deploy PR'
+run-name: 'Test and deploy PR #${{ inputs.pr }}'
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: 'PR number'
+        required: true
+        type: number
+
+permissions:
+  contents: read
+
+jobs:
+  build-image:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    concurrency:
+      group: build-or-deploy
+    outputs:
+      deploy: ${{ steps.label.outputs.deploy }}
+      tag: ${{ steps.commit.outputs.tag }}
+    env:
+      PR: ${{ inputs.pr }}
+    steps:
+      - name: Check out PR
+        uses: actions/checkout@v4
+        with:
+          ref: refs/pull/${{ inputs.pr }}/head
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Get PR commit
+        id: commit
+        run: |
+          SHA="$(git rev-parse HEAD)"
+          echo "SHA=$SHA" >> "$GITHUB_ENV"
+          echo "IMAGE=camer0/nico:manual-$SHA" >> "$GITHUB_ENV"
+          echo "tag=manual-$SHA" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Login to DockerHub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build image
+        uses: docker/build-push-action@v5
+        with:
+          pull: true
+          load: true
+          tags: ${{ env.IMAGE }}
+          context: .
+          build-args: |
+            CRYPT64=${{ secrets.CRYPT64 }}
+            COMMIT_SHA=${{ env.SHA }}
+          cache-from: type=registry,ref=camer0/nico:buildcache
+          file: .docker/image.dockerfile
+
+      - name: Run tests
+        run: docker run --rm "$IMAGE" bun test
+
+      - name: Check for deploy label
+        id: label
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          DEPLOY="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq 'any(.labels[]; .name == "deploy")')"
+          echo "deploy=$DEPLOY" >> "$GITHUB_OUTPUT"
+          echo "Deploy label present: $DEPLOY" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push image
+        if: steps.label.outputs.deploy == 'true'
+        run: docker push "$IMAGE"
+
+      - name: Show result on the PR
+        if: always() && env.SHA != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+            -f state="$STATE" \
+            -f context="Manual CI" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+  deploy:
+    needs: build-image
+    if: needs.build-image.outputs.deploy == 'true'
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/deploy.yml
+    with:
+      tag: ${{ needs.build-image.outputs.tag }}
+      skip_build: true
+    secrets: inherit

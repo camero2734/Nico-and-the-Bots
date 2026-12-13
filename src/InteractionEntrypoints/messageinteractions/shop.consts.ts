@@ -51,33 +51,38 @@ export function getColorRoleCategories(roleManager: RoleManager) {
     Object.values(roleIds).map((r) => roleManager.cache.get(r) as Role);
 
   const scaledback = new ShopCategory(tierToRoles(colorRoles.scaledback), {
-    credits: 7500,
+    credits: 5000,
     level: 10,
   });
   const mypride = new ShopCategory(tierToRoles(colorRoles.mypride), {
-    credits: 15000,
+    credits: 12000,
     level: 20,
   });
   const morningsun = new ShopCategory(tierToRoles(colorRoles.morningsun), {
-    credits: 20_000,
+    credits: 16000,
     level: 30,
   });
   const peace = new ShopCategory(tierToRoles(colorRoles.peace), {
-    credits: 25_000,
+    credits: 20_000,
     level: 50,
   });
   const sofew = new ShopCategory(tierToRoles(colorRoles.sofew), {
-    credits: 40_000,
-    level: 75,
+    credits: 30_000,
+    level: 50,
   });
   const digitalremains = new ShopCategory(tierToRoles(colorRoles.digitalremains), {
-    credits: 50_000,
-    level: 100,
+    credits: 37_500,
+    level: 50,
     DE: true,
   });
   const holographics = new ShopCategory(tierToRoles(colorRoles.holographics), {
-    credits: 150_000,
-    level: 100,
+    credits: 105_000,
+    level: 50,
+    DE: true,
+  });
+  const gemstones = new ShopCategory(tierToRoles(colorRoles.gemstones), {
+    credits: 125_000,
+    level: 50,
     DE: true,
   });
 
@@ -85,39 +90,44 @@ export function getColorRoleCategories(roleManager: RoleManager) {
     "The Scaled Back Collection": {
       id: "ScaledBack",
       data: scaledback,
-      description: "Looking for basic colors? The Scaled Back Collection has you covered.",
+      description: "Looking for basic colors? The Scaled Back Collection has you covered.\n\n🏷️HOLIDAY SALES OFFER: **20% OFF!**",
     },
     "Lean on My Pride": {
       id: "Violet",
       data: mypride,
-      description: "Ready to branch out into more vibrant colors? The Lean on My Pride collection is for you!",
+      description: "Ready to branch out into more vibrant colors? The Lean on My Pride collection is for you!\n\n🏷️HOLIDAY SALES OFFER: **20% OFF!**",
     },
     "Towards the Morning Sun": {
       id: "Saturation",
       data: morningsun,
-      description: "Don't be afraid! Brighten your day with these warm, relaxing colors.",
+      description: "Don't be afraid! Brighten your day with these warm, relaxing colors.\n\n🏷️HOLIDAY SALES OFFER: **20% OFF!**",
     },
     "Pieces of Peace": {
       id: "Keons",
       data: peace,
       description:
-        "Get your peace of mind back with these colors handpicked by Keons himself, before... well, you know.",
+        "Get your peace of mind back with these colors handpicked by Keons himself, before... well, you know.\n\n🏷️HOLIDAY SALES OFFER: **20% OFF!**",
     },
     "So Few, So Proud, So Emotional": {
       id: "DEMA",
       data: sofew,
-      description: "So Few, So Proud, So Emotional. Hello, colors!",
+      description: "So Few, So Proud, So Emotional. Hello, colors!\n\n🏷️HOLIDAY SALES OFFER: **25% OFF!**",
     },
     "Digital Remains": {
       id: "Dragons",
       data: digitalremains,
       description:
-        "**VIOLATION WARNING**: This page contains highly controlled contraband items. The Sacred Municipality of Dema will take any action necessary to keep its citizens safe from this dangerous material.",
+        "**VIOLATION WARNING**: This page contains highly controlled contraband items. The Sacred Municipality of Dema will take any action necessary to keep its citizens safe from this dangerous material.\n\n🏷️HOLIDAY SALES OFFER: **25% OFF!**",
     },
     "The Holographics": {
       id: "Holographics",
       data: holographics,
-      description: "Please do not use the holographics. But if you do...",
+      description: "Please do not use the holographics. But if you do...\n\n🏷️HOLIDAY SALES OFFER: **30% OFF!**",
+    },
+    "The Neon Gemstones Limited Collection": {
+      id: "Gemstones",
+      data: gemstones,
+      description: "These ancient crystals sporting bright neon hues are believed to be remnants of a mysterious Supercycle.\n\n**Claim them as yours before they desaturate away from the Good Day Dema® Discord Shop.**",
     },
   };
 }
@@ -128,32 +138,35 @@ export function getSongRoleCategories(roleManager: RoleManager) {
     Object.values(roleIds).map((r) => roleManager.cache.get(r) as Role);
 
   const selfTitled = new ShopCategory(tierToRoles(songRoles.selfTitled), {
-    credits: 12_500,
+    credits: 10000,
     level: 15,
   });
-  const regionalAtBest = new ShopCategory(tierToRoles(songRoles.regionalAtBest), { credits: 12_500, level: 15 });
+  const regionalAtBest = new ShopCategory(tierToRoles(songRoles.regionalAtBest), { 
+    credits: 10000, 
+    level: 15, 
+  });
   const vessel = new ShopCategory(tierToRoles(songRoles.vessel), {
-    credits: 12_500,
+    credits: 10000,
     level: 15,
   });
   const blurryface = new ShopCategory(tierToRoles(songRoles.blurryface), {
-    credits: 12_500,
+    credits: 10000,
     level: 15,
   });
   const trench = new ShopCategory(tierToRoles(songRoles.trench), {
-    credits: 12_500,
+    credits: 10000,
     level: 15,
   });
   const scaledAndIcy = new ShopCategory(tierToRoles(songRoles.scaledAndIcy), {
-    credits: 12_500,
+    credits: 10000,
     level: 15,
   });
   const clancy = new ShopCategory(tierToRoles(songRoles.clancy), {
-    credits: 12_500,
+    credits: 10000,
     level: 15,
   });
   const breach = new ShopCategory(tierToRoles(songRoles.breach), {
-    credits: 12_500,
+    credits: 10000,
     level: 15,
   });
 

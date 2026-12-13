@@ -58,7 +58,7 @@ export class KeonsBot {
       .setTitle("Welcome!")
       .setColor(0xd07a21)
       .setDescription(
-        "Welcome to the ever-expanding Good Day Dema® Discord Shop! We are currently offering **five fantastic color role collections!**",
+        "Welcome to the ever-expanding Good Day Dema® Discord Shop! We are currently offering **six fantastic color role collections!**\n\n###🎄HOLIDAY SALES CURRENTLY ACTIVE!🎄\n\nDeck your profiles and usernames with cheap décor and colorful cheer! Enjoy up to 30% OFF in our standard collections and fill your stockings with FOUR special gradients exclusive to Torchbearers, available only for a limited time!",
       )
       .addFields([
         {

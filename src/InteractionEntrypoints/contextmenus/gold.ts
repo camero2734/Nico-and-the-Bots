@@ -22,8 +22,8 @@ import { prisma } from "../../Helpers/prisma-init";
 import { MessageContextMenu, type ContextMenu } from "../../Structures/EntrypointContextMenu";
 import { TimedInteractionListener } from "../../Structures/TimedInteractionListener";
 
-const GOLD_COST = 2500;
-const ADDITIONAL_GOLD_COST = 1000;
+const GOLD_COST = 3500;
+const ADDITIONAL_GOLD_COST = 1500;
 export const NUM_GOLDS_FOR_CERTIFICATION = 3;
 export const NUM_DAYS_FOR_CERTIFICATION = 1;
 const NOT_CERTIFIED_FIELD = "⚠️ Not certified!";

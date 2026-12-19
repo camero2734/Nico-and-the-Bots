@@ -46,6 +46,7 @@ const secrets = {
   webhookUrl: env.get("WEBHOOK_URL").required().asString(),
   commitSha: env.get("COMMIT_SHA").asString(),
   webhookSecret: env.get("WEBHOOK_SECRET").asString(),
+  blipbirdApiKey: env.get("BLIPBIRD_API_KEY").asString(),
   twitterAlternateApiKey: env.get("TWITTER_ALTERNATE_API_KEY").asString(),
 };
 

@@ -7,26 +7,36 @@ class UnableToParseResponseError extends Data.TaggedError("UnableToParseResponse
 
 export const fetchTwitterUnofficialApi = (query: string) =>
   Effect.gen(function* () {
-    if (!secrets.twitterAlternateApiKey) {
+    const blipbirdKey = secrets.blipbirdApiKey?.trim();
+    const key = blipbirdKey || secrets.twitterAlternateApiKey;
+    if (!key) {
       return yield* Effect.fail("Unable to handle webhook: MISSING_TWITTER_API_KEY");
     }
 
-    const url = new URL("https://api.twitterapi.io/twitter/tweet/advanced_search");
+    const origin = blipbirdKey ? "https://api.blipbird.com" : "https://api.twitterapi.io";
+    const url = new URL("/twitter/tweet/advanced_search", origin);
     url.searchParams.append("query", query);
     url.searchParams.append("queryType", "Latest");
 
     yield* Effect.log(`Fetching tweets with query: ${url.toString()}`);
 
-    const options = {
+    const options: RequestInit = {
+      redirect: "error",
       method: "GET",
       headers: {
-        "X-API-Key": secrets.twitterAlternateApiKey,
+        "X-API-Key": key,
         "Content-Type": "application/json",
       },
     };
 
     const result = yield* Effect.tryPromise({
-      try: () => fetch(url.toString(), options).then((r) => r.json()),
+      try: async () => {
+        const response = await fetch(url.toString(), options);
+        if (!response.ok) throw new Error(`Search returned HTTP ${response.status}`);
+        const body = await response.json();
+        if (body?.status === "error" || body?.error) throw new Error("Search failed");
+        return body;
+      },
       catch: () => new TwitterUnofficialApiError(),
     });
     const fetchedAt = Date.now();

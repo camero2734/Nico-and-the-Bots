@@ -7,7 +7,7 @@ import { prisma } from "../../../../Helpers/prisma-init";
 import { SlashCommand } from "../../../../Structures/EntrypointSlashCommand";
 
 const command = new SlashCommand({
-  description: "Test command",
+  description: "Details the past warnings submitted to a user",
   options: [
     {
       name: "user",

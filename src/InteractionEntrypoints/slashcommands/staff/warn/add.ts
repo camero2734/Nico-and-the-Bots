@@ -1,5 +1,4 @@
 import { ActionRowBuilder, EmbedBuilder, PrimaryButtonBuilder } from "@discordjs/builders";
-import { subYears } from "date-fns";
 import { ApplicationCommandOptionType, type GuildMember, MessageFlags } from "discord.js";
 import { WarningType } from "../../../../../generated/prisma/client";
 import { roles } from "../../../../Configuration/config";
@@ -7,7 +6,6 @@ import { CommandError } from "../../../../Configuration/definitions";
 import { prisma, queries } from "../../../../Helpers/prisma-init";
 import { SlashCommand } from "../../../../Structures/EntrypointSlashCommand";
 import { TimedInteractionListener } from "../../../../Structures/TimedInteractionListener";
-import JailCommand from "./../jail";
 
 const rules = Object.values(WarningType);
 
@@ -122,34 +120,6 @@ command.setHandler(async (ctx) => {
       flags: MessageFlags.Ephemeral,
     });
   }
-
-  autoJailCheck(ctx, member);
 });
-
-async function autoJailCheck(ctx: (typeof command)["ContextType"], member: GuildMember) {
-  const oneYearAgo = subYears(new Date(), 1);
-  const recentWarns = await prisma.warning.count({
-    where: { warnedUserId: member.id, createdAt: { gt: oneYearAgo } },
-  });
-
-  ctx.wideEvent.extended.warn_count = recentWarns;
-
-  if (recentWarns < 3) {
-    const embed = new EmbedBuilder();
-    embed.setColor(0xff0000);
-    embed.setDescription(
-      `${Math.max(0, 3 - recentWarns)} more warning${recentWarns === 1 ? "" : "s"} until this user is auto-jailed.`,
-    );
-    return await ctx.followUp({ embeds: [embed], flags: MessageFlags.Ephemeral });
-  }
-
-  ctx.wideEvent.extended.auto_jailed = true;
-
-  // Automatically run the jail command on the user
-  JailCommand.run(ctx, {
-    user: member.id,
-    explanation: "[AUTO-JAIL] This user collected 3 recent warnings and has been automatically jailed",
-  });
-}
 
 export default command;
